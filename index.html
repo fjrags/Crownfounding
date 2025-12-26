@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crowdfund - Platform Donasi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="container">
+        <div class="logo">
+            <img src="https://cdn-icons-png.flaticon.com/512/2913/2913520.png" alt="Logo">
+            BANTUKUYY
+        </div>
+        <div class="menu-btn" onclick="toggleMenu()">☰</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#campaign">Kampanye</a></li>
+            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#" onclick="openDonationPopup()">Donasi</a></li>
+            <li><a href="#contact">Kontak</a></li>
+        </ul>
+    </div>
+</nav>
+
+<header class="header" id="home">
+    
+    <video autoplay muted loop id="headerVideo" class="header-video">
+        <source src="assets/background4.mp4" type="video/mp4">
+        Browser kamu tidak mendukung tag video.
+    </video>
+    <div class="header-content">
+        <h1>Mari Bantu <span class="txt-rotate" data-period="2000" data-rotate='[ "Pendidikan.", "Korban Bencana.", "Kesehatan.", "Anak Yatim." ]'></span></h1>
+        <p>Platform gotong royong digital untuk kebaikan bersama.</p>
+        <a href="#campaign" class="btn btn-white">Mulai Donasi</a>
+    </div>
+</header>
+
+<section id="campaign">
+    <div class="container">
+        <div style="max-width: 600px; margin: 0 auto 30px;">
+            <input type="text" id="campaignSearch" placeholder="Cari kampanye (misal: banjir, sekolah, air bersih)..." style="width: 100%; padding: 12px 20px; border: 1px solid #ddd; border-radius: 50px; font-size: 16px; outline: none; transition: 0.3s;">
+        </div>
+        
+        <h2 class="section-title">Kampanye Pilihan</h2>
+        
+        <div class="filter-container">
+            <button class="filter-btn active" data-filter="all">Semua</button>
+            <button class="filter-btn" data-filter="sosial">Sosial</button>
+            <button class="filter-btn" data-filter="pendidikan">Pendidikan</button>
+            <button class="filter-btn" data-filter="kesehatan">Kesehatan</button>
+            <button class="filter-btn" data-filter="bencana">Bencana</button>
+        </div>
+        
+            <div class="campaign-grid">
+            
+            <div class="campaign-card" data-category="pendidikan" data-collected="4500000" data-target="5000000" data-id="1">
+                <div class="days-left">⏳ Sisa 12 Hari</div>
+                <img src="assets/bantupendidikananakdesa.jpg" alt="Pendidikan">
+                <div class="card-body">
+                    <span class="badge">Pendidikan</span>
+                    <h3>Bantu Pendidikan Anak Desa</h3>
+                    <p>Membantu sekolah terpencil mendapatkan fasilitas layak.</p>
+                    <div class="progress-wrapper"><div class="progress-bar"><div class="progress-fill"></div></div><p class="progress-text"></p></div>
+                    <button class="detail-btn btn" data-id="1">Lihat Detail</button>
+                </div>
+            </div>
+            
+            <div class="campaign-card" data-category="pendidikan" data-collected="500000" data-target="10000000" data-id="7"> 
+                <div class="days-left">⏳ Sisa 45 Hari</div>
+                <img src="assets/beasiswa.jpg" alt="Pendidikan">
+                <div class="card-body">
+                    <span class="badge">Pendidikan</span>
+                    <h3>Wujudkan Mimpi Beasiswa</h3>
+                    <p>Wujudkan mimpi semua anak untuk bisa sekolah hingga kuliah.</p>
+                    <div class="progress-wrapper"><div class="progress-bar"><div class="progress-fill"></div></div><p class="progress-text"></p></div>
+                    <button class="detail-btn btn" data-id="7">Lihat Detail</button>
+                </div>
+            </div>
+            
+            <div class="campaign-card" data-category="kesehatan" data-collected="3200000" data-target="8000000" data-id="2">
+                <div class="days-left">⏳ Sisa 8 Hari</div>
+                <img src="assets/kesehatanibudananak.jpg" alt="Kesehatan">
+                <div class="card-body">
+                    <span class="badge badge-health">Kesehatan</span>
+                    <h3>Kesehatan Ibu & Anak</h3>
+                    <p>Dukungan layanan pemeriksaan kesehatan gratis.</p>
+                    <div class="progress-wrapper"><div class="progress-bar"><div class="progress-fill"></div></div><p class="progress-text"></p></div>
+                    <button class="detail-btn btn" data-id="2">Lihat Detail</button>
+                </div>
+            </div>
+            
+            <div class="campaign-card" data-category="kesehatan" data-collected="1000000" data-target="5000000" data-id="8">
+                <div class="days-left">⏳ Sisa 20 Hari</div>
+                <img src="assets/busunglapar.jpg" alt="Kesehatan">
+                <div class="card-body">
+                    <span class="badge badge-health">Kesehatan</span>
+                    <h3>Bantuan Busung Lapar</h3>
+                    <p>Donasi paket gizi untuk anak-anak penderita gizi buruk.</p>
+                    <div class="progress-wrapper"><div class="progress-bar"><div class="progress-fill"></div></div><p class="progress-text"></p></div>
+                    <button class="detail-btn btn" data-id="8">Lihat Detail</button>
+                </div>
+            </div>
+            
+            <div class="campaign-card" data-category="sosial" data-collected="1500000" data-target="7000000" data-id="3">
+                <div class="days-left">⏳ Sisa 25 Hari</div>
+                <img src="assets/airbersih.jpg" alt="Air Bersih">
+                <div class="card-body">
+                    <span class="badge badge-social">Sosial</span>
+                    <h3>Air Bersih untuk Semua</h3>
+                    <p>Pembuatan sumur bor untuk daerah kekeringan.</p>
+                    <div class="progress-wrapper"><div class="progress-bar"><div class="progress-fill"></div></div><p class="progress-text"></p></div>
+                    <button class="detail-btn btn" data-id="3">Lihat Detail</button>
+                </div>
+            </div>
+            
+             <div class="campaign-card" data-category="bencana" data-collected="6200000" data-target="12000000" data-id="4">
+                <div class="days-left" style="background: rgba(239, 68, 68, 0.8);">🚨 Darurat</div>
+                <img src="assets/bencana1.jpg" alt="Bencana">
+                <div class="card-body">
+                    <span class="badge badge-disaster">Bencana</span>
+                    <h3>Bantu Korban Banjir Aceh Tamiang</h3>
+                    <p>Bantuan darurat logistik untuk korban banjir.</p>
+                    <div class="progress-wrapper"><div class="progress-bar"><div class="progress-fill"></div></div><p class="progress-text"></p></div>
+                    <button class="detail-btn btn" data-id="4">Lihat Detail</button>
+                </div>
+            </div>
+            
+            <div class="campaign-card" data-category="bencana" data-collected="5000000" data-target="50000000" data-id="9">
+                <div class="days-left" style="background: rgba(239, 68, 68, 0.8);">🚨 Darurat</div>
+                <img src="assets/bencana2.jpg" alt="Bencana">
+                <div class="card-body">
+                    <span class="badge badge-disaster">Bencana</span>
+                    <h3>Korban Gempa Sumatera</h3>
+                    <p>Donasi untuk pemulihan pasca-gempa di Sumatera.</p>
+                    <div class="progress-wrapper"><div class="progress-bar"><div class="progress-fill"></div></div><p class="progress-text"></p></div>
+                    <button class="detail-btn btn" data-id="9">Lihat Detail</button>
+                </div>
+            </div>
+            
+            <div class="campaign-card" data-category="sosial" data-collected="8500000" data-target="15000000" data-id="5">
+                <div class="days-left">⏳ Sisa 15 Hari</div>
+                <img src="assets/renovasipantiasuhan.jpg" alt="Panti Asuhan">
+                <div class="card-body">
+                    <span class="badge badge-social">Sosial</span>
+                    <h3>Renovasi Panti Asuhan</h3>
+                    <p>Perbaikan atap bocor dan fasilitas asrama anak-anak.</p>
+                    <div class="progress-wrapper"><div class="progress-bar"><div class="progress-fill"></div></div><p class="progress-text"></p></div>
+                    <button class="detail-btn btn" data-id="5">Lihat Detail</button>
+                </div>
+            </div>
+            
+            <div class="campaign-card" data-category="sosial" data-collected="4200000" data-target="5000000" data-id="6">
+                <div class="days-left">♾️ Rutin</div>
+                <img src="assets/sedekahjumat.jpg" alt="Makanan Jumat">
+                <div class="card-body">
+                    <span class="badge badge-social">Sosial</span>
+                    <h3>Sedekah Makanan Jumat</h3>
+                    <p>Berbagi 500 nasi kotak setiap Jumat.</p>
+                    <div class="progress-wrapper"><div class="progress-bar"><div class="progress-fill"></div></div><p class="progress-text"></p></div>
+                    <button class="detail-btn btn" data-id="6">Lihat Detail</button>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
+
+<section id="faq" class="section">
+    <div class="container">
+        <h2 class="section-title">Pertanyaan Umum</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question"><h3>Apakah donasi ini aman?</h3><span class="toggle">+</span></div>
+                <div class="faq-answer"><p>Sangat aman. Platform kami menggunakan sistem transparan dan setiap dana yang masuk akan dilaporkan secara berkala.</p></div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question"><h3>Bagaimana cara donasi lewat QRIS?</h3><span class="toggle">+</span></div>
+                <div class="faq-answer"><p>Pilih metode QRIS pada form donasi, scan kode QR yang muncul menggunakan aplikasi e-wallet atau Mobile Banking Anda.</p></div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question"><h3>Apakah ada minimum donasi?</h3><span class="toggle">+</span></div>
+                <div class="faq-answer"><p>Tidak ada. Anda bisa berdonasi mulai dari Rp 1.000. Setiap rupiah sangat berarti.</p></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer" id="contact">
+    <div class="container footer-grid">
+        <div><h3>BANTUKUYY</h3><p>Platform gotong royong digital untuk membantu sesama yang membutuhkan.</p></div>
+        <div><h4>Menu</h4><ul><li><a href="#home">Beranda</a></li><li><a href="#campaign">Kampanye</a></li><li><a href="#faq">FAQ</a></li><li><a href="#" onclick="openDonationPopup()">Donasi</a></li></ul></div>
+        <div><h4>Hubungi Kami</h4><p>📍 Tangerang, Indonesia</p><p>📧 hello@crowdfund.id</p><p>📞 +62 812-3456-7890</p></div>
+    </div>
+    <div class="copyright">&copy; 2025 Crowdfund Indonesia. All Rights Reserved.</div>
+</footer>
+
+<div id="campaignDetailModal" class="modal">
+    <div class="modal-content">
+        <span id="closeCampaignModal" class="close">&times;</span>
+        <img id="detailImg" src="" alt="Campaign" class="modal-img">
+        <h2 id="detailTitle">Judul</h2>
+        <p id="detailDesc">Deskripsi...</p>
+        <div class="modal-stats">
+            <p class="stats-text">Terkumpul: <span class="highlight">Rp <span id="detailCollected">0</span></span></p>
+            <p class="stats-sub">Target: Rp <span id="detailTarget">0</span></p>
+            <div class="progress-bar"><div id="detailProgress" class="progress-fill" style="width: 0%;"></div></div>
+        </div>
+        <button id="goDonate" class="btn btn-full">Donasi Sekarang</button>
+    </div>
+</div>
+
+<div id="donationModal" class="modal" style="z-index: 2100;">
+    <div class="modal-content">
+        <span id="closeDonationModal" class="close">&times;</span>
+        <h2 id="donationModalTitle" style="text-align:center; margin-bottom:10px;">Form Donasi</h2> 
+        <p id="donationTargetCampaign" class="form-desc" style="text-align:center; margin-bottom:20px; font-weight: 600; color: #2c7dfc;">Untuk: Kampanye Utama</p>
+        
+        <div class="donation-method">
+            <button class="method-btn" data-method="transfer">Transfer Bank</button>
+            <button class="method-btn" data-method="qris">QRIS</button>
+            <button class="method-btn" data-method="ewallet">E-Wallet</button>
+        </div>
+        
+        <div id="donationDetail" class="donation-detail" style="display:none;"></div>
+
+        <form id="donationForm">
+            <input type="hidden" id="hiddenCampaignId" value="">
+
+            <input type="text" id="nama" placeholder="Nama Anda" required>
+            
+            <p style="text-align:left; font-size:13px; color:#777; margin-bottom:5px;">Pilih Nominal Cepat:</p>
+            <div class="quick-amounts">
+               <button type="button" class="amount-btn" onclick="setAmount(10000)">10k</button>
+               <button type="button" class="amount-btn" onclick="setAmount(25000)">25k</button>
+               <button type="button" class="amount-btn" onclick="setAmount(50000)">50k</button>
+               <button type="button" class="amount-btn" onclick="setAmount(100000)">100k</button>
+            </div>
+
+            <div class="input-group">
+                <span class="currency-label">Rp</span>
+                <input type="text" id="jumlah" placeholder="0" required onkeyup="formatRupiah(this)">
+            </div>
+            <textarea id="pesan" placeholder="Doa atau Dukungan (Opsional)" rows="3"></textarea>
+            <button type="submit" class="btn btn-full">Kirim Donasi via WhatsApp</button>
+        </form>
+    </div>
+</div>
+
+<a href="https://wa.me/6285780096454?text=Halo%20Admin" class="float-wa" target="_blank"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp"></a>
+<button id="backToTop" title="Kembali ke atas">⬆️</button>
+<div id="toast-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
